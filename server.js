@@ -44,8 +44,9 @@ app.use(express.static(path.join(__dirname, 'public'), {
     extensions: ['html'],
     index: 'index.html',
     setHeaders(res, file) {
-        if (/\.(woff2|webp|png|jpg|svg)$/i.test(file)) res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
-        else if (/\.(css|js)$/i.test(file)) res.setHeader('Cache-Control', 'public, max-age=3600');
+        // Fontes não mudam de nome: cache longo. Imagens: 1 dia. CSS/JS/HTML: sempre conferem se há versão nova.
+        if (/\.woff2$/i.test(file)) res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+        else if (/\.(webp|png|jpg|svg)$/i.test(file)) res.setHeader('Cache-Control', 'public, max-age=86400');
         else res.setHeader('Cache-Control', 'no-cache');
     }
 }));
