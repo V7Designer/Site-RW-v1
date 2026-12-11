@@ -72,7 +72,7 @@
       }
       err.hidden = true;
       var text = 'Olá, RW E-SPORTS! Meu nome é ' + n + '.\nAssunto: ' + form.elements.assunto.value + '\n\n' + m;
-      var url = 'https://wa.me/5573982077244?text=' + encodeURIComponent(text);
+      var url = 'https://wa.me/5573981911072?text=' + encodeURIComponent(text);
       var w = window.open(url, '_blank', 'noopener');
       if (!w) window.location.href = url;
     });
