@@ -1,0 +1,134 @@
+/* Loja, notícias, agenda, conquistas, parceiros e páginas de texto */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.pcard{display:block;background:#0b101a;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(255,106,0,.7)}
+.pcard__img{position:relative;aspect-ratio:1;background:#05070b;overflow:hidden}
+.pcard__img>img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pcard:hover .pcard__img>img{transform:scale(1.05)}
+.pcard__body{padding:14px 16px 18px;border-top:2px solid var(--orange)}
+.pcard__cat{display:block;margin-bottom:6px;font:700 .78rem/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--orange2)}
+.pcard h3{margin:0 0 8px;font:700 1.25rem/1.15 "Chakra Petch",var(--head);font-style:italic;text-transform:uppercase}
+.price{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;color:var(--muted)}
+.price b{font:800 1.5rem/1 var(--head);color:var(--text);letter-spacing:.02em}
+.price s{font-size:.95rem}
+.price--lg b{font-size:2.3rem}
+.badge{position:absolute;top:12px;left:12px;padding:6px 10px;background:linear-gradient(100deg,var(--orange2),var(--orange));color:#120700;font:800 .95rem/1 var(--head);letter-spacing:.06em;border-radius:6px}
+.badge--out{background:#2a3142;color:var(--text)}
+.badge--inline{position:static;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.chips a{padding:9px 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:var(--muted);font-weight:500;transition:all .2s}
+.chips a:hover{color:var(--text);border-color:rgba(255,106,0,.6)}
+.chips a.is-on{background:linear-gradient(100deg,var(--orange2),var(--orange));color:#120700;border-color:transparent}
+.notice{padding:14px 18px;border:1px solid rgba(255,162,26,.4);background:rgba(255,162,26,.08);border-radius:12px;color:var(--orange2)}
+.offers{display:grid;gap:16px;margin:0 0 30px}
+.ocard{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,rgba(255,106,0,.18),rgba(30,107,255,.12));box-shadow:0 0 0 1px rgba(255,106,0,.35)}
+.ocard img{width:120px;height:90px;object-fit:cover;border-radius:10px;flex:none}
+.ocard h2{margin:0 0 6px;font:800 1.7rem/1 var(--head);font-style:italic;text-transform:uppercase}
+.ocard p{margin:0 0 4px;color:var(--muted)}
+.ocard code,.prose code{padding:2px 8px;background:rgba(255,162,26,.16);color:var(--orange2);font-weight:700;letter-spacing:.06em;border-radius:4px}
+.ocard small{color:var(--muted)}
+
+.crumbs{margin:0 0 22px;color:var(--muted);font-size:.95rem}
+.crumbs a:hover{color:var(--orange2)}
+.pdp{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,60px);align-items:start}
+.gallery__main{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#05070b;box-shadow:0 0 0 1px var(--line)}
+.gallery__main img{width:100%;height:100%;object-fit:cover}
+.gallery__thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.gthumb{width:72px;height:72px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#05070b;cursor:pointer;opacity:.7;transition:all .2s}
+.gthumb.is-on,.gthumb:hover{opacity:1;border-color:var(--orange)}
+.gthumb img{width:100%;height:100%;object-fit:cover}
+.pdp__name{margin:6px 0 14px;font:800 clamp(2.2rem,4.4vw,3.4rem)/1 "Chakra Petch",var(--head);font-style:italic;text-transform:uppercase}
+.promo-end{margin:6px 0 0;color:var(--orange2);font-size:.95rem}
+.prose{color:var(--muted);font-size:1.08rem}
+.prose h2,.prose h3,.prose h4{margin:1.6em 0 .5em;font:800 1.7rem/1.1 var(--head);font-style:italic;text-transform:uppercase;color:var(--text)}
+.prose p{margin:0 0 1em}
+.prose ul{margin:0 0 1em;padding-left:1.2em}
+.prose a{color:var(--orange2);text-decoration:underline}
+.prose strong{color:var(--text)}
+.pdp .prose{margin:18px 0 22px}
+.buyrow{display:flex;gap:14px;align-items:stretch;margin-top:18px}
+.buyrow .btn--wide{flex:1}
+.qty{display:flex;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden}
+.qty button{width:42px;height:100%;min-height:54px;border:0;background:rgba(255,255,255,.04);color:var(--text);font-size:1.3rem;cursor:pointer}
+.qty button:hover{background:rgba(255,106,0,.18)}
+.qty input{width:52px;text-align:center;border:0;background:transparent;color:var(--text);font:600 1.1rem var(--body);-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.note{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;font-size:.9rem;color:var(--muted);line-height:1.45}
+.note svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--orange2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h3{margin:60px 0 22px;font:800 2rem/1 var(--head);font-style:italic;text-transform:uppercase}
+
+/* carrinho e checkout */
+.cart-page{margin-top:26px}
+.cline{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.cline img,.cline .card__ph{width:84px;height:84px;object-fit:cover;border-radius:10px;background:#05070b}
+.cline h3{margin:0 0 4px;font:700 1.15rem/1.2 "Chakra Petch",var(--head);font-style:italic;text-transform:uppercase}
+.cline small{color:var(--muted)}
+.cline__side{text-align:right;display:grid;gap:8px;justify-items:end}
+.cline .qty button{min-height:38px;width:36px}.cline .qty input{width:42px;font-size:1rem}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
+.linkbtn:hover{color:#ff8a8a}
+.cart-grid{display:grid;grid-template-columns:1fr 360px;gap:clamp(20px,4vw,50px);align-items:start}
+.summary{padding:22px;border-radius:16px;background:linear-gradient(180deg,rgba(18,24,38,.96),rgba(11,15,24,.98));box-shadow:0 0 0 1px rgba(255,255,255,.08);position:sticky;top:calc(var(--nav) + 20px)}
+.summary h3{margin:0 0 14px;font:800 1.5rem/1 var(--head);font-style:italic;text-transform:uppercase}
+.sumrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:var(--muted)}
+.sumrow--total{margin-top:8px;padding-top:14px;border-top:1px solid var(--line);color:var(--text);font:800 1.5rem/1 var(--head)}
+.sumrow--disc{color:#6ee7a0}
+.coupon{display:flex;gap:8px;margin-top:16px}
+.coupon input{flex:1;min-width:0;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text);font:400 1rem var(--body);text-transform:uppercase}
+.coupon input:focus{outline:none;border-color:var(--orange)}
+.summary .btn{width:100%;margin-top:16px}
+.empty{padding:40px 20px;text-align:center;border:1px dashed rgba(255,255,255,.2);border-radius:16px;color:var(--muted)}
+.empty .btn{margin-top:16px}
+.co{display:grid;grid-template-columns:1fr 380px;gap:clamp(20px,4vw,50px);align-items:start;margin-top:26px}
+.co__form h3{margin:0}
+.co__form #addr{display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.co select,.form select{width:100%;padding:15px 16px;font:400 1.02rem var(--body);color:var(--text);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.co select:focus,.form select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,106,0,.16)}
+.co select option,.form select option{background:#0c111c}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.95rem;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--orange);flex:none}
+.check a{color:var(--orange2);text-decoration:underline}
+
+/* notícias, agenda, conquistas, parceiros */
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.ncard{display:block;background:#0b101a;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.ncard:hover{transform:translateY(-5px);box-shadow:0 0 0 1px rgba(255,106,0,.6)}
+.ncard__img{aspect-ratio:16/9;overflow:hidden;background:#05070b}
+.ncard__img img{width:100%;height:100%;object-fit:cover}
+.ncard__body{padding:16px 18px 20px}
+.ncard time,.muted time{font-size:.85rem;color:var(--orange2);letter-spacing:.06em}
+.ncard h3{margin:6px 0 8px;font:800 1.5rem/1.05 var(--head);font-style:italic;text-transform:uppercase}
+.ncard p{margin:0;color:var(--muted);font-size:1rem}
+.post__img{width:100%;border-radius:16px;margin:20px 0 26px}
+.matches{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.match{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.match__date{display:grid;place-items:center;padding:8px 0;border-radius:10px;background:linear-gradient(160deg,var(--orange2),var(--orange));color:#120700}
+.match__date b{font:800 1.8rem/1 var(--head)}.match__date span{font:700 .85rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase}
+.match h3{margin:0 0 4px;font:800 1.35rem/1.1 var(--head);font-style:italic;text-transform:uppercase}
+.match p{margin:0;color:var(--muted);font-size:.95rem}
+.match__res{font:800 1.3rem/1 var(--head);color:var(--orange2);letter-spacing:.06em}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.acard{padding:24px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.acard__ico{width:44px;height:44px;fill:none;stroke:var(--orange);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acard__when{display:block;margin:10px 0 4px;font:700 .85rem/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--orange2)}
+.acard h3{margin:0 0 6px;font:800 1.5rem/1.05 var(--head);font-style:italic;text-transform:uppercase}
+.acard p{margin:0;color:var(--muted)}
+.acard>img{width:100%;margin-top:14px;border-radius:10px}
+.partners{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.partner{width:200px;height:110px;display:grid;place-items:center;padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font:700 1.2rem var(--head);text-transform:uppercase;transition:border-color .25s,transform .25s var(--ease)}
+a.partner:hover{border-color:rgba(255,106,0,.6);transform:translateY(-3px)}
+.partner img{max-width:100%;max-height:100%;object-fit:contain}
+
+@media (max-width:980px){.pdp,.cart-grid,.co{grid-template-columns:1fr}.summary{position:static}}
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .pcard__body{padding:10px 12px 14px}.pcard h3{font-size:1.05rem}.price b{font-size:1.25rem}
+  .cline{grid-template-columns:64px 1fr}.cline img,.cline .card__ph{width:64px;height:64px}
+  .cline__side{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;align-items:center;justify-items:stretch;text-align:left}
+  .buyrow{flex-direction:column}
+  .match{grid-template-columns:58px 1fr}.match__res,.match .btn{grid-column:1/-1}
+  .ocard{flex-direction:column;align-items:flex-start}.ocard img{width:100%;height:auto;aspect-ratio:16/9}
+}
+.summary .coupon .btn{width:auto;margin:0;flex:none}
